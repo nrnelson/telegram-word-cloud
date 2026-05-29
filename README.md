@@ -46,13 +46,30 @@ before loading your own export.
 
 ## How to export a chat from Telegram
 
-The JSON export is produced by **Telegram Desktop** (not the mobile apps):
+The JSON export is produced by **Telegram Desktop** (the desktop app — the
+mobile apps can't export to JSON).
 
-1. Open the chat in Telegram Desktop.
-2. Click the **⋮** menu (top-right) → **Export chat history**.
-3. Set **Format** to **Machine-readable JSON**. (You can uncheck photos/videos —
-   only the text is used.)
-4. Export. Telegram writes a `result.json`; drop that file onto this app.
+1. Open the chat you want in Telegram Desktop.
+2. Click the **⋮** (three dots) menu in the top-right corner of the chat.
+3. Choose **Export chat history**. The **Chat export settings** dialog opens.
+4. In that dialog:
+   - **Uncheck all the media** (Photos, Videos, Voice messages, Video messages,
+     Stickers, GIFs, Files). This app only uses text, so skipping media makes
+     the export far smaller and faster.
+   - Drag the **Size limit** slider to its maximum (4000 MB) so nothing is
+     skipped. (It caps media downloads; with media unchecked it doesn't matter,
+     but maxing it is a safe habit.)
+   - Set **Format:** to **JSON** (machine-readable). This is the important one.
+   - Set **Path:** to where you want the file written (default is
+     `Downloads/Telegram Desktop`).
+   - **Set the date range — don't trust the default.** **From:** defaults to
+     only recent history, *not* the beginning of the chat, so leaving it as-is
+     leaves out everything older. Click **From:** and pick a date *before the
+     group was created* (scroll the calendar back to an early year), and leave
+     **to:** as `present`, to capture the full history.
+5. Click **Export**. Telegram creates a folder like
+   `ChatExport_YYYY-MM-DD` at the chosen path containing **`result.json`**.
+6. Drop that `result.json` onto this app (or click to choose it).
 
 Both shapes of export work: a single-chat export (top-level `messages`) and a
 full account export (top-level `chats.list`). For a full export the largest
