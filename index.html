@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Word Cloud</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Telegram Word Cloud</h1>
+    <p class="tagline">Turn a Telegram chat export into word clouds — overall and per person.</p>
+    <p class="privacy">🔒 100% local. Your chat is processed in this browser and never uploaded anywhere.</p>
+  </header>
+
+  <main>
+    <!-- Load step -->
+    <section id="dropzone" class="dropzone" aria-label="Drop a Telegram export JSON here">
+      <div class="dz-inner">
+        <div class="dz-icon">☁️</div>
+        <p class="dz-title">Drop your Telegram export <code>result.json</code> here</p>
+        <p class="dz-sub">or click to choose a file</p>
+        <button type="button" id="load-sample" class="btn ghost">Load sample data</button>
+        <input type="file" id="file-input" accept="application/json,.json" hidden />
+      </div>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <!-- Workspace (revealed after a file loads) -->
+    <section id="workspace" hidden>
+      <div id="summary" class="summary" hidden></div>
+
+      <nav id="tabs" class="tabs" aria-label="Participants" hidden></nav>
+
+      <div class="cloud-layout">
+        <aside id="controls" class="controls" aria-label="Cloud controls">
+          <h3>Controls</h3>
+
+          <label class="ctl">
+            <span>Max words <output id="ctl-maxwords-val">150</output></span>
+            <input type="range" id="ctl-maxwords" min="20" max="300" step="10" value="150" />
+          </label>
+
+          <label class="ctl">
+            <span>Min word length <output id="ctl-minlength-val">3</output></span>
+            <input type="range" id="ctl-minlength" min="1" max="8" step="1" value="3" />
+          </label>
+
+          <label class="ctl checkbox">
+            <input type="checkbox" id="ctl-stopwords" checked />
+            <span>Remove common words (the, and, &hellip;)</span>
+          </label>
+
+          <label class="ctl checkbox">
+            <input type="checkbox" id="ctl-emoji" />
+            <span>Include emoji</span>
+          </label>
+
+          <label class="ctl checkbox">
+            <input type="checkbox" id="ctl-links" />
+            <span>Include links &amp; code</span>
+          </label>
+
+          <label class="ctl">
+            <span>Color scheme</span>
+            <select id="ctl-color">
+              <option value="random-dark">Random (dark)</option>
+              <option value="random-light">Random (light)</option>
+              <option value="sunset">Sunset</option>
+              <option value="ocean">Ocean</option>
+              <option value="forest">Forest</option>
+              <option value="mono">Monochrome</option>
+            </select>
+          </label>
+
+          <label class="ctl">
+            <span>Background</span>
+            <select id="ctl-bg">
+              <option value="#ffffff">White</option>
+              <option value="#faf3e0">Cream</option>
+              <option value="#0b1021">Midnight</option>
+              <option value="#000000">Black</option>
+            </select>
+          </label>
+
+          <label class="ctl">
+            <span>Rotation</span>
+            <select id="ctl-rotation">
+              <option value="none">None</option>
+              <option value="some" selected>Some</option>
+              <option value="lots">Lots</option>
+            </select>
+          </label>
+
+          <label class="ctl">
+            <span>Size scaling</span>
+            <select id="ctl-transform">
+              <option value="sqrt">Balanced (sqrt)</option>
+              <option value="log">Flatter (log)</option>
+              <option value="linear">Raw (linear)</option>
+            </select>
+          </label>
+
+          <label class="ctl checkbox">
+            <input type="checkbox" id="ctl-title" checked />
+            <span>Title on downloads (the person's name, or &ldquo;Everyone&rdquo;)</span>
+          </label>
+
+          <div class="downloads">
+            <button type="button" id="download" class="btn" disabled>Download PNG</button>
+            <button type="button" id="download-all" class="btn ghost">Download all</button>
+          </div>
+        </aside>
+
+        <div id="canvas-frame" class="canvas-frame">
+          <canvas id="cloud" width="900" height="560"></canvas>
+          <div id="busy" class="busy" hidden><span class="spinner"></span> Rendering&hellip;</div>
+          <p id="cloud-message" class="cloud-message" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Runs entirely in your browser. Bundles
+      <a href="https://github.com/timdream/wordcloud2.js" rel="noopener" target="_blank">wordcloud2.js</a>
+      (MIT).</p>
+  </footer>
+
+  <!-- Vendored library first (defines global WordCloud), then app modules in
+       dependency order. Classic scripts so the app runs from file:// too. -->
+  <script src="vendor/wordcloud2.js"></script>
+  <script src="js/stopwords.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/tokenizer.js"></script>
+  <script src="js/frequency.js"></script>
+  <script src="js/scale.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

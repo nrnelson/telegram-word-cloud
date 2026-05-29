@@ -1,0 +1,195 @@
+/* Telegram Word Cloud — styles */
+:root {
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --ink: #1a1d29;
+  --muted: #6b7280;
+  --line: #e3e7ef;
+  --accent: #2f7de0;
+  --accent-dark: #1f5fb0;
+  --danger: #c0392b;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(20, 30, 60, 0.08), 0 6px 24px rgba(20, 30, 60, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+/* The `hidden` attribute must win over our display:flex rules below
+   (e.g. .busy, .cloud-message, .tabs), which otherwise override the UA
+   stylesheet's [hidden]{display:none} on equal specificity. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+}
+
+.app-header {
+  text-align: center;
+  padding: 32px 20px 8px;
+}
+.app-header h1 { margin: 0 0 4px; font-size: 1.9rem; letter-spacing: -0.02em; }
+.tagline { margin: 0; color: var(--muted); }
+.privacy {
+  margin: 12px auto 0;
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #2b7a4b;
+  background: #e9f7ef;
+  border: 1px solid #c7ead5;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+main { max-width: 1080px; margin: 0 auto; padding: 16px 20px 40px; }
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed #b8c2d6;
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.dropzone:hover { border-color: var(--accent); }
+.dropzone.dragover { border-color: var(--accent); background: #eef5fe; }
+.dz-icon { font-size: 2.4rem; }
+.dz-title { margin: 10px 0 2px; font-weight: 600; }
+.dz-title code { background: #eef1f7; padding: 1px 6px; border-radius: 6px; }
+.dz-sub { margin: 0 0 14px; color: var(--muted); }
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: #eef5fe; }
+
+.error {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: #fdecea;
+  border: 1px solid #f5c6c0;
+  color: var(--danger);
+  border-radius: 8px;
+}
+
+/* Summary */
+.summary {
+  margin-top: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.summary-head h2 { margin: 0; font-size: 1.3rem; }
+.summary-sub { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+.summary-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+.stat {
+  flex: 1 1 90px;
+  background: #f6f8fc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.stat-val { font-size: 1.35rem; font-weight: 700; }
+.stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+.people-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.people-table th {
+  text-align: left; color: var(--muted); font-weight: 600;
+  border-bottom: 1px solid var(--line); padding: 7px 8px; font-size: 0.78rem;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.people-table td { padding: 7px 8px; border-bottom: 1px solid #f0f2f7; vertical-align: top; }
+.people-table .p-name { font-weight: 600; }
+.people-table .p-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.people-table .p-top { color: var(--muted); }
+
+/* Tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line); background: var(--panel);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 0.9rem;
+  transition: border-color .12s, background .12s, color .12s;
+}
+.tab:hover { border-color: var(--accent); }
+.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab-count {
+  font-size: 0.72rem; background: rgba(0,0,0,.08); color: inherit;
+  border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums;
+}
+.tab.active .tab-count { background: rgba(255,255,255,.25); }
+
+/* Cloud layout */
+.cloud-layout { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
+@media (max-width: 760px) { .cloud-layout { grid-template-columns: 1fr; } }
+
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.controls h3 { margin: 0 0 12px; font-size: 1rem; }
+.ctl { display: block; margin-bottom: 14px; font-size: 0.88rem; }
+.ctl > span { display: block; margin-bottom: 4px; color: #2b3142; font-weight: 600; }
+.ctl input[type=range] { width: 100%; }
+.ctl select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.ctl output { font-weight: 700; color: var(--accent-dark); }
+.ctl.checkbox { display: flex; align-items: flex-start; gap: 8px; }
+.ctl.checkbox > span { margin: 0; font-weight: 500; }
+.ctl.checkbox input { margin-top: 3px; }
+
+.downloads { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+
+.canvas-frame {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#cloud { max-width: 100%; display: block; border-radius: 8px; }
+
+.busy {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  gap: 10px; background: rgba(255,255,255,.65); color: var(--muted); font-size: 0.95rem;
+}
+.spinner {
+  width: 18px; height: 18px; border: 3px solid #cfd6e4; border-top-color: var(--accent);
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cloud-message {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: 20px; text-align: center; color: var(--muted);
+}
+
+.app-footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 8px 20px 32px; }
+.app-footer a { color: var(--accent-dark); }
